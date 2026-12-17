@@ -98,6 +98,8 @@ async def chat_completions(
         payload["max_tokens"] = body.max_tokens
     if body.user:
         payload["user"] = body.user
+    if body.response_format:
+        payload["response_format"] = body.response_format
 
     headers = {"Content-Type": "application/json"}
     api_key = str(provider_config.get("api_key", "")).strip()
