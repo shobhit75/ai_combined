@@ -9,3 +9,6 @@ services:
       - "host.docker.internal:host-gateway"
     ports:
       - "8001:8001"
+    networks:
+      - shared-backend
+      - default
