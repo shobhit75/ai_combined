@@ -10,7 +10,7 @@ def test_accepts_json_object_response_format():
         messages=[{"role": "user", "content": "Return metadata as JSON"}],
         response_format={"type": "json_object"},
     )
-    assert request.response_format == {"type": "json_object"}
+    assert request.response_format.type == "json_object"
 
 
 def test_response_format_is_optional_for_existing_clients():
