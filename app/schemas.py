@@ -1,9 +1,9 @@
 from typing import Any
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, model_validator\nfrom typing import Literal
 
 
-class ChatCompletionRequest(BaseModel):
+class ResponseFormat(BaseModel):\n    type: Literal["text", "json_object", "json_schema"]\n    json_schema: dict[str, Any] | None = None\n\n\nclass ChatCompletionRequest(BaseModel):
     model: str = Field(min_length=1, max_length=220)
     messages: list[dict[str, Any]] = Field(min_length=1)
     provider: str | None = Field(default=None, max_length=64)
@@ -14,7 +14,7 @@ class ChatCompletionRequest(BaseModel):
     persist: bool = False
     conversation_id: str | None = Field(default=None, min_length=1, max_length=100)
     user: str | None = Field(default=None, max_length=200)
-    response_format: dict[str, Any] | None = None
+    response_format: ResponseFormat | None = None
 
     @model_validator(mode="after")
     def check_persistence(self):
