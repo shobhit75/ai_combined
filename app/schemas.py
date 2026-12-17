@@ -1,9 +1,15 @@
 from typing import Any
 
-from pydantic import BaseModel, Field, model_validator\nfrom typing import Literal
+from pydantic import BaseModel, Field, model_validator
+from typing import Literal
 
 
-class ResponseFormat(BaseModel):\n    type: Literal["text", "json_object", "json_schema"]\n    json_schema: dict[str, Any] | None = None\n\n\nclass ChatCompletionRequest(BaseModel):
+class ResponseFormat(BaseModel):
+    type: Literal["text", "json_object", "json_schema"]
+    json_schema: dict[str, Any] | None = None
+
+
+class ChatCompletionRequest(BaseModel):
     model: str = Field(min_length=1, max_length=220)
     messages: list[dict[str, Any]] = Field(min_length=1)
     provider: str | None = Field(default=None, max_length=64)
