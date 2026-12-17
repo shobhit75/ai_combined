@@ -46,3 +46,21 @@ Send the complete current message history with \`persist: true\` and a stable \`
 ## Authentication and browser clients
 
 Send the app key with \`X-App-Key\` or \`Authorization: Bearer ...\`. For a public browser application, assume any key shipped in browser JavaScript can be extracted. Do not use a key with access to private user data directly in a browser bundle. Prefer a project backend/API route that injects the app key server-side. Restrict CORS to known origins, rotate keys when exposed, and keep all service tokens private.
+
+
+## Structured JSON output
+
+Projects that need machine-readable results can request the OpenAI-compatible `response_format` field. The gateway validates the mode and forwards it to the selected provider.
+
+```json
+{
+  "model": "openai/gpt-4o-mini",
+  "messages": [
+    {"role":"system","content":"Return media metadata as JSON."},
+    {"role":"user","content":"Summarize this short nature clip."}
+  ],
+  "response_format": {"type":"json_object"}
+}
+```
+
+Supported modes are `text`, `json_object`, and `json_schema` (with a provider-compatible `json_schema` object). Provider support varies by model; unsupported modes are returned as a provider error rather than silently coerced.
