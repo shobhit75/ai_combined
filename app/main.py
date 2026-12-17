@@ -99,7 +99,7 @@ async def chat_completions(
     if body.user:
         payload["user"] = body.user
     if body.response_format:
-        payload["response_format"] = body.response_format
+        payload["response_format"] = body.response_format.model_dump(exclude_none=True)
 
     headers = {"Content-Type": "application/json"}
     api_key = str(provider_config.get("api_key", "")).strip()
